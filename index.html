@@ -219,7 +219,7 @@ function hostTick(){
   const q=cur();for(const p of Object.values(G.p))if(p.bot&&!p.a&&Date.now()>p.at)answer(p,Math.random()<.6?q.c:Math.floor(Math.random()*q.o.length),q.t*1000-left);
   if(G.ph==='ask'&&left<-800)reveal()}}
 function bots(){['Pickles','Turnip','Sir Honks'].forEach((n,i)=>{if(Object.keys(G.p).length<MAXP)G.p['bot'+rid(5)]={n:uniq(n),av:[4,7,9][i],s:0,g:0,k:0,a:null,bot:1}});push();render()}
-function stopHost(){clearInterval(tick);if(G){G.ph='closed';push()}conn?.close();conn=null;G=null;show('library')}
+function stopHost(){clearInterval(tick);if(G){G.ph='closed';push()}conn?.close();conn=null;G=null;ACT.library()}
 function joinLink(){return !IN_CLAUDE&&/^https?:/.test(location.protocol)?location.href.split('#')[0]:''}
 async function qr(){const b=$('#qr'),u=joinLink();if(!b||!u)return;try{if(!window.qrcode)await script(LIBS.qr);const q=qrcode(0,'M');q.addData(u+'#'+G.code);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{b.remove()}}
 
