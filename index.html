@@ -153,6 +153,12 @@ const starter=()=>({id:'starter',title:'Warm-up trivia (sample)',qs:[
  Q('Which country has the longest coastline?',['Canada','Indonesia','Norway','Australia'],0),
  Q('Which ocean is the deepest?',['Atlantic','Indian','Arctic','Pacific'],3)]});
 const round=(r,rd,qs)=>qs.map((q,i)=>({...q,r,rd:i?'':rd}));
+const reviews=()=>round("Name that review","Match the one-line review to the 2026 movie.",[
+  Q("the definition of “accidentally became important at work and it’s ruining my life”",["The Devil Wears Prada 2", "Project Hail Mary", "Supergirl", "Disclosure Day"],1,30),
+  Q("a man will put you through every circle of hell imaginable and still have the audacity to ask “what’s so bad about being with me?”",["Wuthering Heights", "The Drama", "The Bride!", "Obsession"],3,30),
+  Q("this happened to my close personal friend Percy Jackson once",["The Odyssey", "Moana", "Masters of the Universe", "Lee Cronin’s The Mummy"],0,30),
+  Q("THE MOST INTENSE SLITHER.IO GAME EVER",["The Super Mario Galaxy Movie", "The Mandalorian and Grogu", "Dune: Part Three", "Mortal Kombat II"],2,30),
+  Q("The best Albuquerque-based legal drama I've seen since...I don't know actually, I can't think of any other examples",["The Social Reckoning", "Coyote vs. Acme", "The Sheep Detectives", "Hoppers"],1,30)]);
 // After a question: a fact shown with the answer, and a YouTube or picture link shown after the scores.
 const X=(q,f,m='')=>({...q,f,m});
 const quiz2026=()=>({id:'quiz2026',title:'2026: the year in review',qs:[
@@ -174,6 +180,7 @@ const quiz2026=()=>({id:'quiz2026',title:'2026: the year in review',qs:[
   X(Q("Which art forms did Timothée Chalamet upset people by saying “no one cares” about?",["Poetry and sculpture","Mime and puppetry","Ballet and opera","Jazz and tap"],2),"The Met Opera posted a video reply: “This one’s for you.”"),
   X(Q("After Jim Carrey accepted an award in Paris, what rumour did his team have to deny?",["He was moving to France","He’d been replaced by a clone or impersonator","His speech was written by AI","He was quitting acting to paint"],1),"The awards organizers called it a “non-issue”.","https://www.youtube.com/watch?v=eJ0sTb1Z0KY"),
   X(Q("Which film led a gynecologist to warn that vaginas aren’t made for trees?",["Wuthering Heights","The Bride!","Hoppers","Wicker"],3),"Olivia Colman’s character has a husband woven for her.","https://www.youtube.com/watch?v=ICY147XLczk")]),
+ ...reviews(),
  ...round("Bad sports","Wardrobe malfunctions, and worse.",[
   X(Q("In which event did the winner soil herself mid-race, keep going and cause an outcry?",["The London Marathon","An Ironman triathlon","A Hyrox race","The Tour de France"],2),"Hyrox apologized and changed its rules."),
   X(Q("At the Winter Olympics in Italy, what were male ski jumpers rumoured to be doing in “Crotchgate”?",["Injecting their penises with hyaluronic acid","Stuffing socks down their suits","Hiding tiny wings in their underwear","Cutting air vents in their suits"],0),"A bigger suit means a longer jump. The ski federation said there was no evidence of it."),
@@ -203,12 +210,7 @@ const quiz2026b=()=>({id:'quiz2026b',title:'2026: the first version, with movie 
   Q("Which city's fashion week does Miranda Priestly visit in The Devil Wears Prada 2?",["Milan", "Paris", "London", "Tokyo"],0),
   Q("Which film became the highest-grossing R-rated movie ever?",["Obsession", "Resident Evil", "The Odyssey", "Wuthering Heights"],2),
   Q("Who was revealed as the new James Bond?",["Jacob Elordi", "Callum Turner", "Aaron Taylor-Johnson", "Robert Pattinson"],3)]),
- ...round("Name that review","Match the one-line review to the 2026 movie.",[
-  Q("the definition of “accidentally became important at work and it’s ruining my life”",["The Devil Wears Prada 2", "Project Hail Mary", "Supergirl", "Disclosure Day"],1,30),
-  Q("a man will put you through every circle of hell imaginable and still have the audacity to ask “what’s so bad about being with me?”",["Wuthering Heights", "The Drama", "The Bride!", "Obsession"],3,30),
-  Q("this happened to my close personal friend Percy Jackson once",["The Odyssey", "Moana", "Masters of the Universe", "Lee Cronin’s The Mummy"],0,30),
-  Q("THE MOST INTENSE SLITHER.IO GAME EVER",["The Super Mario Galaxy Movie", "The Mandalorian and Grogu", "Dune: Part Three", "Mortal Kombat II"],2,30),
-  Q("The best Albuquerque-based legal drama I've seen since...I don't know actually, I can't think of any other examples",["The Social Reckoning", "Coyote vs. Acme", "The Sheep Detectives", "Hoppers"],1,30)]),
+ ...reviews(),
  ...round("Turn it up","The songs, albums and headliners of 2026.",[
   Q("Who won the Grammy for Album of the Year?",["Lady Gaga", "Bad Bunny", "Kendrick Lamar", "Sabrina Carpenter"],1),
   Q("Which song spent 30 weeks at number one on the Hot 100?",["Man I Need", "The Fate of Ophelia", "I Just Might", "Choosin' Texas"],3),
