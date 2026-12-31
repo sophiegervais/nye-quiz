@@ -267,6 +267,8 @@ function push(){
  if(G.ph==='round'){d.rd=q.rd||'';d.rk=roundInfo().k}
  if(['ask','reveal'].includes(G.ph))d.o=q.o;
  if(G.ph==='reveal')d.c=q.c;
+ if(G.ph==='ask')d.at=G.end-q.t*1000;
+ d.now=Date.now();
  conn?.send(d);ses('cq-host',G.ph==='closed'?null:G)}
 async function host(z){
  wakeAudio();
@@ -286,14 +288,14 @@ function fromPlayer(d,isHost){
  if(!p){if(Object.keys(G.p).length>=MAXP||G.ph==='closed')return;
   p=G.p[d.id]={n:uniq(String(d.n||'Critter').trim().slice(0,16)||'Critter'),av:(d.av|0)%12,s:0,g:0,k:0,a:null};push();beep(520,780);if(['lobby','board'].includes(G.ph))render();else count()}
  if(G.ph==='ask'&&d.q===G.q&&!p.a&&Number.isInteger(d.a)&&d.a>=0&&d.a<cur().o.length)answer(p,d.a,d.ms)}
-function answer(p,a,ms){const T=cur().t*1000,el=T-(G.end-Date.now());p.a={a,ms:Math.max(0,Math.min(T,Math.max(+ms||0,el-2500)))};ses('cq-host',G);count();if(Object.values(G.p).every(x=>x.a))setTimeout(()=>G?.ph==='ask'&&Object.values(G.p).every(x=>x.a)&&reveal(),500)}
+function answer(p,a,ms){const T=cur().t*1000,el=T-(G.end-Date.now());p.a={a,ms:Math.max(0,Math.min(T,el,Math.max(+ms||0,el-2500)))};ses('cq-host',G);count();if(Object.values(G.p).every(x=>x.a))setTimeout(()=>G?.ph==='ask'&&Object.values(G.p).every(x=>x.a)&&reveal(),500)}
 function count(){const c=$('#cnt');if(c){const v=Object.values(G.p);c.textContent=v.filter(p=>p.a).length+' of '+v.length+' answered'}}
 function phase(ph,ms=0){G.ph=ph;G.end=Date.now()+ms;push();render()}
 function ask(){G.q++;for(const p of Object.values(G.p)){p.a=null;p.g=0;if(p.bot)p.at=Date.now()+4000+Math.random()*cur().t*600}phase('ready',3500)}
 function go(){if(opens(G.i)){beep(392,523,659);phase('round')}else start()}
 // A question with its own video waits on a watch page until the host starts the timer.
 function start(){media(cur(),'v')?phase('watch'):ask()}
-function reveal(){const q=cur();for(const p of Object.values(G.p)){if(p.a&&p.a.a===q.c){p.k++;p.g=Math.round(500+500*(1-p.a.ms/(q.t*1000)))+Math.min(4,p.k-1)*50;p.s+=p.g}else{p.k=0;p.g=0}}beep(660,880,990);phase('reveal')}
+function reveal(){const q=cur();for(const p of Object.values(G.p)){if(p.a&&p.a.a===q.c){p.k++;p.b=Math.min(4,p.k-1)*50;p.g=Math.round(500+500*(1-p.a.ms/(q.t*1000)))+p.b;p.s+=p.g}else{p.k=0;p.g=0}}beep(660,880,990);phase('reveal')}
 function hostTick(){
  if(view!=='host'||!G)return;const left=G.end-Date.now();
  if(G.ph==='ready'){const b=$('#dial');if(b)b.textContent=Math.max(1,Math.ceil(left/1000));if(left<=0)phase('ask',cur().t*1000)}
@@ -322,16 +324,20 @@ function hostView(){
  if(G.ph==='ready')return `<main>${head}<div class="mid" style="flex:1;display:flex;flex-direction:column;gap:26px"><h2 class="pop">${E(q.q)}</h2><div class="big dial" id="dial">3</div></div></main>`;
  if(G.ph==='ask')return `<main class="hostq">${head}<div class="row sp" style="flex:1;flex-wrap:nowrap"><h2>${E(q.q)}</h2><div class="big dial" id="dial">${q.t}</div></div><div class="ans">${q.o.map((o,i)=>`<div class="opt k${i}">${MARK[i]}${E(o)}</div>`).join('')}</div><div class="row sp"><p id="cnt"></p><div class="row">${end}<button data-a="reveal">Show answer now</button></div></div></main>`;
  if(G.ph==='reveal'){const n=q.o.map((_,i)=>ps.filter(p=>p.a?.a===i).length);return `<main class="hostq">${head}<div style="flex:1;display:grid;align-content:center;gap:10px"><h2>${E(q.q)}</h2><p style="font-size:20px">${n[q.c]} of ${ps.length} got it right.</p>${q.f?`<p class="fact">${E(q.f)}</p>`:''}</div><div class="ans">${q.o.map((o,i)=>`<div class="opt k${i} ${i===q.c?'pop':'no'}">${MARK[i]}<span>${E(o)}${i===q.c?'<br><small>Correct answer</small>':''}</span><b>${n[i]}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="next">${G.i+1<G.qs.length?'Show scores':media(q)?see(q):'Show the podium'}</button></div></main>`}
- if(G.ph==='board'){const m=Math.max(1,ps[0]?.s||1);return `<main>${head}<h2>Top critters</h2><div class="lead">${ps.slice(0,5).map(p=>`<div><i style="width:${p.s/m*100}%"></i>${critter(p.av)}<span>${E(p.n)}</span>${p.g?`<small>+${p.g}</small>`:''}<b>${p.s}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="ask">${media(q)?see(q):'Next question'}</button></div></main>`}
+ if(G.ph==='board'){const m=Math.max(1,ps[0]?.s||1);return `<main>${head}<h2>Top critters</h2><div class="lead">${ps.slice(0,5).map(p=>`<div><i style="width:${p.s/m*100}%"></i>${critter(p.av)}<span>${E(p.n)}</span>${p.g?`<small>${(p.a.ms/1000).toFixed(1)} s, +${p.g}${p.b?` (${p.b} for streak)`:''}</small>`:''}<b>${p.s}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="ask">${media(q)?see(q):'Next question'}</button></div></main>`}
  if(G.ph==='clip'){const m=media(q);return `<main class="hostq">${head}<h2>${E(q.o[q.c])}</h2>${player(m,q.o[q.c])}<div class="row sp"><div class="row">${end}<a href="${E(m.u)}" target="_blank" rel="noopener">Not showing? Open it in a new tab</a></div><button class="go" data-a="after">${G.i+1<G.qs.length?'Next question':'Show the podium'}</button></div></main>`}
  const st=[[1,110],[0,170],[2,70]];
  return `${confetti()}<main class="mid"><h1>${ps[0]?E(ps[0].n)+' wins!':'That’s the quiz!'}</h1><div class="pod">${st.map(([i,h])=>{const p=ps[i];return p?`<div class="pop">${critter(p.av)}<p>${E(p.n)}<br>${p.s}</p><div class="step" style="height:${h}px">${i+1}</div></div>`:'<div></div>'}).join('')}</div>${ps.length>3?`<div class="lead">${ps.slice(3).map((p,i)=>`<div>${critter(p.av)}<span>${i+4}. ${E(p.n)}</span><b>${p.s}</b></div>`).join('')}</div>`:''}<div class="row"><button class="go" data-a="again">Play again with the same players</button><button data-a="stop">Finish</button></div></main>`}
 
 /* ---------- player ---------- */
-const keep=()=>ses('cq-play',{code:P.code,n:P.n,av:P.av,id:P.id,q:P.q,a:P.a,ms:P.ms});
+// Answer times count from when the question opened on the host's screen, not from when it reached this phone,
+// so a slow connection can't make a later tap look faster. off is this phone's clock minus the host's; the
+// quickest message seen gives the best estimate.
+const since=d=>Number.isFinite(d.at)&&Number.isFinite(P?.off)?Math.max(0,Date.now()-P.off-d.at):Date.now()-P?.t0;
+const keep=()=>ses('cq-play',{off:P.off,code:P.code,n:P.n,av:P.av,id:P.id,q:P.q,a:P.a,ms:P.ms});
 const me=()=>({id:P.id,n:P.n,av:P.av,q:P.q,a:P.a,ms:P.ms});
 async function join(code,n,av,id,old){
- P={code,n,av,id:id||rid(8),q:old?.q||0,a:old?.a??null,ms:old?.ms||0,st:null,in:false};view='play';msg='';render();
+ P={code,n,av,id:id||rid(8),q:old?.q||0,a:old?.a??null,ms:old?.ms||0,off:old?.off??null,st:null,in:false};view='play';msg='';render();
  mem('cq-me',{n,av});keep();
  const mine=P;
  try{await connect(code,false,P.id,fromHost,(ok,gone)=>{up=ok;if(gone&&P===mine)leave('This page can’t connect you to live games. Ask the host to invite you to it.');const x=$('#net');if(x)x.textContent=ok?'':'Reconnecting…'});if(P!==mine)return;conn.send(me());
@@ -341,10 +347,11 @@ function leave(m=''){if(P&&conn&&!m)conn.send({id:P.id,bye:1});conn?.close();con
 function fromHost(d,isHost){
  if(!isHost||!P||!d.s||typeof d.s!=='object')return;
  if(d.ph==='closed')return leave('The host ended the game. Thanks for playing!');
+ if(Number.isFinite(d.now)){const o=Date.now()-d.now;if(P.off===null||o<P.off){P.off=o;keep()}}
  const was=P.st,mineIn=Object.hasOwn(d.s,P.id);
  if(P.in&&!mineIn)return leave('The host removed you from this game.');
  P.in=mineIn;P.st=d;
- if(d.ph==='ask'&&!(was?.ph==='ask'&&was.q===d.q)){P.t0=Date.now();if(P.q!==d.q){P.q=0;P.a=null}clearInterval(tick);tick=setInterval(()=>{const l=1-(Date.now()-P?.t0)/(d.t*1000),b=$('#tb');if(b)b.style.width=Math.max(0,l*100)+'%'},200)}
+ if(d.ph==='ask'&&!(was?.ph==='ask'&&was.q===d.q)){P.t0=Date.now();if(P.q!==d.q){P.q=0;P.a=null}clearInterval(tick);tick=setInterval(()=>{const l=1-since(d)/(d.t*1000),b=$('#tb');if(b)b.style.width=Math.max(0,l*100)+'%'},200)}
  if(was&&was.ph===d.ph&&was.q===d.q&&['ask','ready','reveal'].includes(d.ph))return;
  render()}
 function playView(){
@@ -406,7 +413,7 @@ const ACT={
  again:()=>{for(const p of Object.values(G.p))Object.assign(p,{s:0,g:0,k:0,a:null});G.i=0;phase('lobby')},
  stop:stopHost,end:b=>{if(Date.now()-armed<4000)return stopHost();armed=Date.now();b.textContent='Tap again to end'},
  mute:()=>{mute=!mute;mem('cq-mute',mute);render()},
- pick:b=>{const d=P.st;if(d.ph!=='ask'||P.a!==null&&P.q===d.q||Date.now()-P.t0>d.t*1000+300)return;P.q=d.q;P.a=+b.dataset.i;P.ms=Date.now()-P.t0;keep();conn?.send(me());render()},
+ pick:b=>{const d=P.st;if(d.ph!=='ask'||P.a!==null&&P.q===d.q||since(d)>d.t*1000+300)return;P.q=d.q;P.a=+b.dataset.i;P.ms=since(d);keep();conn?.send(me());render()},
  leave:()=>leave()};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const c=b.closest('[data-q]');ACT[b.dataset.a](b,c?+c.dataset.q:0)});
 app.addEventListener('submit',e=>{e.preventDefault();const c=$('#jc').value.replace(/\D/g,''),n=$('#jn').value.trim();if(c.length!==6){msg='The code is six digits.';const v=[$('#jc').value,$('#jn').value];render();$('#jc').value=v[0];$('#jn').value=v[1];return}if(n)join(c,n,av0)});
