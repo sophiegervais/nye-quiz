@@ -63,6 +63,9 @@ main{flex:1;width:100%;max-width:1160px;margin:auto;padding:clamp(18px,3vw,36px)
 .conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.conf i{position:absolute;top:-24px;width:10px;height:16px;border-radius:2px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 @media(max-width:560px){.hostq .ans{grid-template-columns:minmax(0,1fr)}.hostq .opt{min-height:64px}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+.fact{font-size:clamp(18px,2.2vw,24px);color:var(--gold)}
+.clip{flex:1;display:grid;place-items:center;min-height:0}.clip iframe,.clip img{border:0;border-radius:18px;background:#000;width:min(100%,calc(62vh*16/9));aspect-ratio:16/9}.clip.tall iframe{width:auto;height:64vh;aspect-ratio:9/16}.clip img{width:auto;max-width:100%;max-height:64vh;aspect-ratio:auto}
+main a{color:inherit}
 </style></head><body>
 <div id="app"><main class="mid"><h1>Critter quiz</h1><p>Getting the critters ready…</p></main></div>
 <div id="toast" role="status"></div>
@@ -150,7 +153,41 @@ const starter=()=>({id:'starter',title:'Warm-up trivia (sample)',qs:[
  Q('Which country has the longest coastline?',['Canada','Indonesia','Norway','Australia'],0),
  Q('Which ocean is the deepest?',['Atlantic','Indian','Arctic','Pacific'],3)]});
 const round=(r,rd,qs)=>qs.map((q,i)=>({...q,r,rd:i?'':rd}));
+// After a question: a fact shown with the answer, and a YouTube or picture link shown after the scores.
+const X=(q,f,m='')=>({...q,f,m});
 const quiz2026=()=>({id:'quiz2026',title:'2026: the year in review',qs:[
+ ...round("Celebrity chaos","Weddings, feuds and one unforgettable pair of feet.",[
+  X(Q("What did Victoria Beckham allegedly do to ruin her son Brooklyn’s wedding?",["Wore a white gown","Gave a 40-minute speech","Hijacked the first dance","Sang a Spice Girls song"],2),"That’s Brooklyn’s version. Some guests remember it differently."),
+  X(Q("How did Marc Anthony reportedly introduce Victoria Beckham to the wedding guests that night?",["The most beautiful woman in the room","The one and only Posh Spice","The real Mrs Beckham","The queen of the dance floor"],0),"The wedding DJ said everyone expected him to call up the bride."),
+  X(Q("Who officiated Taylor Swift and Travis Kelce’s wedding, with the advice “kiss every chance you have, every day”?",["Ed Sheeran","Adam Sandler","Jason Kelce","Andy Reid"],1),"Kelce had a cameo in Sandler’s Happy Gilmore 2."),
+  X(Q("Benny Blanco’s new podcast went viral when viewers were appalled by what?",["His messy fridge","His singing","His pet snake","His super dirty feet"],3),"Selena Gomez later kissed them on the podcast.","https://www.youtube.com/watch?v=br23ckpYm6o&t=17&end=45"),
+  X(Q("What started Kelly Clarkson’s feud with a Brooklyn shop?",["Its parrot bit her on camera","It wouldn’t sell her a $15,000 mechanical bird","It played her songs without asking","It sold her a fake antique"],1),"The shop says Molly the singing bird was never for sale.","https://www.youtube.com/shorts/wPJ5NEzjsSs"),
+  X(Q("What was December’s “Lobstergate” about?",["A lobster on the loose at a royal banquet","A chef caught serving fake lobster","Nicky Hilton’s nanny ordering a lobster salad","A celebrity’s missing pet lobster"],2),"Hilton apologized for complaining about the $54 salad."),
+  X(Q("“You sleep with princes, you sleep with lords… and you only have one mews house.” What was the parting insult on Real Housewives of London?",["Bargain bin duchess, Amanda","Economy class, Amanda","Clearance rack, Amanda","Low budget vagina, Amanda"],3,30),"The mews house is reportedly worth £12 million.","https://www.youtube.com/watch?v=muoj-gyItPs&t=438&end=475")]),
+ ...round("Technology","Rockets, robots and very good boyfriends.",[
+  X(Q("What broke shortly after takeoff on the Artemis II mission?",["The toilet","The coffee machine","The main camera","The cabin lights"],0),"Astronaut Christina Koch fixed it and called herself the “space plumber”.","https://www.youtube.com/watch?v=4nf0bsKaRBc"),
+  X(Q("What startling thing happened after a race at the World Humanoid Robot Games?",["A robot tackled the referee","A robot wouldn’t stop dancing","A robot crashed and caught fire","A robot proposed to its engineer"],2),"The winner ran 100 metres faster than Usain Bolt.","https://www.youtube.com/watch?v=zratOmQozBs"),
+  X(Q("What had people joking that Grand Theft Auto VI was teaching men to be good boyfriends?",["Remembering Lucia’s birthday","Painting the wall for Lucia","Writing Lucia love letters","Doing Lucia’s laundry"],1),"One woman filmed her boyfriend at it while their real bathroom sat unpainted.")]),
+ ...round("Stage and screen","Concerts, awards and a very wooden leading man.",[
+  X(Q("Why did Justin Bieber’s Coachella set go viral?",["He performed in his pyjamas","He forgot the words to “Baby”","He fell off the stage","He watched YouTube videos of himself"],3),"His main prop was a laptop."),
+  X(Q("What world record did Pitbull set at his London concert?",["Most people in bald caps","Most people shouting “Dale!”","Loudest singalong","Most sunglasses at a concert"],0),"22,141 fans wore one in Hyde Park.","https://www.youtube.com/watch?v=Oa0vi9JXDwU&t=6&end=62"),
+  X(Q("Which art forms did Timothée Chalamet upset people by saying “no one cares” about?",["Poetry and sculpture","Mime and puppetry","Ballet and opera","Jazz and tap"],2),"The Met Opera posted a video reply: “This one’s for you.”"),
+  X(Q("After Jim Carrey accepted an award in Paris, what rumour did his team have to deny?",["He was moving to France","He’d been replaced by a clone or impersonator","His speech was written by AI","He was quitting acting to paint"],1),"The awards organizers called it a “non-issue”.","https://www.youtube.com/watch?v=eJ0sTb1Z0KY"),
+  X(Q("Which film led a gynecologist to warn that vaginas aren’t made for trees?",["Wuthering Heights","The Bride!","Hoppers","Wicker"],3),"Olivia Colman’s character has a husband woven for her.","https://www.youtube.com/watch?v=ICY147XLczk")]),
+ ...round("Bad sports","Wardrobe malfunctions, and worse.",[
+  X(Q("In which event did the winner soil herself mid-race, keep going and cause an outcry?",["The London Marathon","An Ironman triathlon","A Hyrox race","The Tour de France"],2),"Hyrox apologized and changed its rules."),
+  X(Q("At the Winter Olympics in Italy, what were male ski jumpers rumoured to be doing in “Crotchgate”?",["Injecting their penises with hyaluronic acid","Stuffing socks down their suits","Hiding tiny wings in their underwear","Cutting air vents in their suits"],0),"A bigger suit means a longer jump. The ski federation said there was no evidence of it."),
+  X(Q("What happened to boxer Jarrell Miller in round two against Kingsley Ibeh?",["His shorts fell down","His toupee was punched off","His tooth landed in the crowd","He knocked out the referee"],1),"He threw it into the crowd, then won the fight.","https://www.youtube.com/shorts/sq2pISGos5M")]),
+ ...round("In the news","The headlines, the word and the colour of the year.",[
+  X(Q("How was Donald Trump secretly moved to another plane after a summit in Turkey?",["Disguised as a pilot","In a luggage container","In an ambulance","Hidden in a catering truck"],3),"It was reportedly because of a threat from Iran.","https://www.youtube.com/shorts/SryrNesJDaw"),
+  X(Q("Why did Christa Pike make headlines in Tennessee?",["She escaped from death row","She survived a lethal injection","She won the lottery in prison","She was pardoned by mistake"],1),"The state halted executions for the rest of the year."),
+  X(Q("What was Oxford’s Word of the Year?",["Mogging","Agency","Human","Slopaganda"],3),"It means propaganda made with low-quality AI."),
+  X(Q("What was Pantone’s 2026 Color of the Year, Cloud Dancer?",["White","Blue","Grey","Pink"],0),"")]),
+ ...round("The biggest of 2026","Most watched, most streamed and most money made.",[
+  X(Q("What was the most-watched TV broadcast of the year in the US?",["The World Cup final","The Oscars","Super Bowl LX","The NBA Finals"],2),"More than 122 million people tuned in."),
+  X(Q("Who was Spotify’s most-streamed artist worldwide?",["Taylor Swift","Bad Bunny","Drake","The Weeknd"],1),"He had more than 19.5 billion streams, and it’s his fifth time at the top."),
+  X(Q("Which act had the biggest-selling tour of the year?",["BTS","Bruno Mars","The Weeknd","Harry Styles"],0),"BTS made about $771 million, just ahead of Bruno Mars on $769 million.")])]});
+const quiz2026b=()=>({id:'quiz2026b',title:'2026: the first version, with movie reviews',qs:[
  ...round("The year that was","Moonshots, buzzwords and one very big wedding.",[
   Q("Which Canadian became the first non-American to fly around the Moon?",["Jeremy Hansen", "Joshua Kutryk", "David Saint-Jacques", "Jenni Gibbons"],0),
   Q("Artemis II broke the human distance record set by which mission?",["Apollo 8", "Apollo 11", "Apollo 13", "Apollo 17"],2),
@@ -187,9 +224,9 @@ const quiz2026=()=>({id:'quiz2026',title:'2026: the year in review',qs:[
   Q("Who did Spain beat in the World Cup final?",["France", "England", "Argentina", "Brazil"],2),
   Q("Who scored the overtime goal that beat Canada for Olympic men's hockey gold?",["Auston Matthews", "Jack Hughes", "Matt Boldy", "Quinn Hughes"],1),
   Q("The Knicks won their first NBA title since which year?",["1969", "1973", "1986", "1994"],1)])]});
-const BUILTIN={quiz2026,starter};
+const BUILTIN={quiz2026,quiz2026b,starter};
 let lib=null,col=null,saveNote='',timers={},chain=Promise.resolve();
-const clean=z=>({id:String(z.id),title:String(z.title||'Untitled quiz').slice(0,80),at:+z.at||0,qs:(Array.isArray(z.qs)?z.qs:[]).map(q=>({q:String(q.q||'').slice(0,160),o:[0,1,2,3].map(i=>String(q.o?.[i]||'').slice(0,70)),c:Math.min(3,Math.max(0,q.c|0)),t:TIMES.includes(q.t)?q.t:20,r:String(q.r||'').slice(0,40),rd:String(q.rd||'').slice(0,100)}))});
+const clean=z=>({id:String(z.id),title:String(z.title||'Untitled quiz').slice(0,80),at:+z.at||0,qs:(Array.isArray(z.qs)?z.qs:[]).map(q=>({q:String(q.q||'').slice(0,160),o:[0,1,2,3].map(i=>String(q.o?.[i]||'').slice(0,70)),c:Math.min(3,Math.max(0,q.c|0)),t:TIMES.includes(q.t)?q.t:20,r:String(q.r||'').slice(0,40),rd:String(q.rd||'').slice(0,100),f:String(q.f||'').slice(0,160),m:String(q.m||'').trim().slice(0,400)}))});
 async function loadLib(){
  if(lib)return;let list=null;
  if(IN_CLAUDE)try{
@@ -203,8 +240,8 @@ function save(z,now){z.at=Date.now();if(!col)return saveLocal();clearTimeout(tim
  timers[z.id]=setTimeout(()=>{const body=JSON.parse(JSON.stringify(z));chain=chain.then(()=>col.doc(z.id).set(body)).then(()=>{const s=$('#saved');if(s)s.textContent='Saved'}).catch(()=>{saveNote='That change couldn’t be saved online. A copy is in this browser.';saveLocal();const s=$('#saved');if(s)s.textContent=saveNote})},now?0:700)}
 function drop(z){lib=lib.filter(x=>x!==z);clearTimeout(timers[z.id]);if(col)chain=chain.then(()=>col.doc(z.id).delete()).catch(()=>{});else saveLocal()}
 const ready=q=>q.q.trim()&&q.o.filter(x=>x.trim()).length>1&&q.o[q.c].trim();
-const toText=z=>z.qs.map((q,i)=>[...((q.r||'')!==(z.qs[i-1]?.r||'')?['# '+(q.r||'')+(q.rd?' | '+q.rd:'')]:[]),q.q,...q.o.map((o,i)=>o&&(i===q.c?'* ':'- ')+o).filter(Boolean)].join('\n')).join('\n\n');
-function fromText(t){let r='',rd='';return t.replace(/\r/g,'').split(/\n\s*\n/).map(b=>{const l=b.split('\n').map(x=>x.trim()).filter(Boolean);if(/^#(\s|$)/.test(l[0]||''))[r,rd='']=l.shift().slice(1).split('|').map(x=>x.trim());if(l.length<3)return null;const o=l.slice(1,5);const c=o.findIndex(x=>x.startsWith('*'));if(c<0)return null;const z=Q(l[0].replace(/^\d+[.)]\s*/,'').slice(0,160),o.map(x=>x.replace(/^[*-]\s*/,'').slice(0,70)),c);const out={...z,r:r.slice(0,40),rd:rd.slice(0,100)};rd='';return out}).filter(Boolean)}
+const toText=z=>z.qs.map((q,i)=>[...((q.r||'')!==(z.qs[i-1]?.r||'')?['# '+(q.r||'')+(q.rd?' | '+q.rd:'')]:[]),q.q,...q.o.map((o,i)=>o&&(i===q.c?'* ':'- ')+o).filter(Boolean),...(q.f?['> '+q.f]:[]),...(q.m?['@ '+q.m]:[])].join('\n')).join('\n\n');
+function fromText(t){let r='',rd='';return t.replace(/\r/g,'').split(/\n\s*\n/).map(b=>{const l=b.split('\n').map(x=>x.trim()).filter(Boolean);if(/^#(\s|$)/.test(l[0]||''))[r,rd='']=l.shift().slice(1).split('|').map(x=>x.trim());const take=k=>{const i=l.findIndex((x,n)=>n&&x.startsWith(k+' '));return i<0?'':l.splice(i,1)[0].slice(2).trim()},f=take('>'),m=take('@');if(l.length<3)return null;const o=l.slice(1,5);const c=o.findIndex(x=>x.startsWith('*'));if(c<0)return null;const z=Q(l[0].replace(/^\d+[.)]\s*/,'').slice(0,160),o.map(x=>x.replace(/^[*-]\s*/,'').slice(0,70)),c);const out={...z,r:r.slice(0,40),rd:rd.slice(0,100),f:f.slice(0,160),m:m.slice(0,400)};rd='';return out}).filter(Boolean)}
 
 /* ---------- view state ---------- */
 let view='home',ed=null,msg='',G=null,P=null,tick=null,up=true,toastT;
@@ -214,6 +251,10 @@ function toast(t,label,fn){const b=$('#toast');b.textContent=t;if(label){const x
 /* ---------- host ---------- */
 const plist=()=>Object.entries(G.p).map(([id,p])=>({id,...p})).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));
 const cur=()=>G.qs[G.i];
+// Reads a question's link: a YouTube video (with optional t= and end= seconds) or an https picture.
+const media=q=>{const u=q?.m||'';if(!/^https:\/\//.test(u))return null;const y=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+ if(!y)return{u};const n=k=>u.match(RegExp('[?&]'+k+'=(\\d+)'))?.[1];const a=n('t')||n('start'),b=n('end');return{u,y:y[1],tall:u.includes('/shorts/'),at:(a?'&start='+a:'')+(b?'&end='+b:'')}};
+function advance(){if(G.i+1<G.qs.length){G.i++;go()}else{phase('end');beep(523,659,784,1046)}}
 // A round starts wherever the round name changes from the question before.
 const opens=i=>!!G.qs[i].r&&G.qs[i].r!==G.qs[i-1]?.r;
 const roundInfo=()=>{const at=G.qs.map((_,i)=>i).filter(opens),q=cur();let n=1;while(G.qs[G.i+n]&&G.qs[G.i+n].r===q.r)n++;return{k:at.indexOf(G.i)+1,of:at.length,n}};
@@ -262,6 +303,7 @@ function stopHost(){clearInterval(tick);if(G){G.ph='closed';push()}conn?.close()
 function joinLink(){return !IN_CLAUDE&&/^https?:/.test(location.protocol)?location.href.split('#')[0]:''}
 async function qr(){const b=$('#qr'),u=joinLink();if(!b||!u)return;try{if(!window.qrcode)await script(LIBS.qr);const q=qrcode(0,'M');q.addData(u+'#'+G.code);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{b.remove()}}
 
+const see=q=>media(q).y?'See the clip':'See the picture';
 function hostView(){
  const q=cur(),ps=plist(),end=`<button class="quiet" data-a="end">End game</button>`,snd=`<button class="quiet" data-a="mute">${mute?'Turn sound on':'Turn sound off'}</button>`;
  const head=`<div class="row sp"><p>Question ${G.i+1} of ${G.qs.length}${q.r?` <b class="tag">${E(q.r)}</b>`:''}</p><p>Code <b class="big" style="font-size:24px">${G.code}</b></p></div>`;
@@ -275,8 +317,9 @@ function hostView(){
  if(G.ph==='round'){const t=roundInfo();return `<main class="mid rnd"><p class="tag">Round ${t.k} of ${t.of}</p><h1 class="pop">${E(q.r)}</h1>${q.rd?`<p style="font-size:clamp(20px,2.6vw,28px)">${E(q.rd)}</p>`:''}<p>${plural(t.n,'question')}</p><button class="go" data-a="begin">Start round ${t.k}</button><div class="row">${end}</div></main>${hill()}`}
  if(G.ph==='ready')return `<main>${head}<div class="mid" style="flex:1;display:flex;flex-direction:column;gap:26px"><h2 class="pop">${E(q.q)}</h2><div class="big dial" id="dial">3</div></div></main>`;
  if(G.ph==='ask')return `<main class="hostq">${head}<div class="row sp" style="flex:1;flex-wrap:nowrap"><h2>${E(q.q)}</h2><div class="big dial" id="dial">${q.t}</div></div><div class="ans">${q.o.map((o,i)=>`<div class="opt k${i}">${MARK[i]}${E(o)}</div>`).join('')}</div><div class="row sp"><p id="cnt"></p><div class="row">${end}<button data-a="reveal">Show answer now</button></div></div></main>`;
- if(G.ph==='reveal'){const n=q.o.map((_,i)=>ps.filter(p=>p.a?.a===i).length);return `<main class="hostq">${head}<div style="flex:1;display:grid;align-content:center;gap:10px"><h2>${E(q.q)}</h2><p style="font-size:20px">${n[q.c]} of ${ps.length} got it right.</p></div><div class="ans">${q.o.map((o,i)=>`<div class="opt k${i} ${i===q.c?'pop':'no'}">${MARK[i]}<span>${E(o)}${i===q.c?'<br><small>Correct answer</small>':''}</span><b>${n[i]}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="next">${G.i+1<G.qs.length?'Show scores':'Show the podium'}</button></div></main>`}
- if(G.ph==='board'){const m=Math.max(1,ps[0]?.s||1);return `<main>${head}<h2>Top critters</h2><div class="lead">${ps.slice(0,5).map(p=>`<div><i style="width:${p.s/m*100}%"></i>${critter(p.av)}<span>${E(p.n)}</span>${p.g?`<small>+${p.g}</small>`:''}<b>${p.s}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="ask">Next question</button></div></main>`}
+ if(G.ph==='reveal'){const n=q.o.map((_,i)=>ps.filter(p=>p.a?.a===i).length);return `<main class="hostq">${head}<div style="flex:1;display:grid;align-content:center;gap:10px"><h2>${E(q.q)}</h2><p style="font-size:20px">${n[q.c]} of ${ps.length} got it right.</p>${q.f?`<p class="fact">${E(q.f)}</p>`:''}</div><div class="ans">${q.o.map((o,i)=>`<div class="opt k${i} ${i===q.c?'pop':'no'}">${MARK[i]}<span>${E(o)}${i===q.c?'<br><small>Correct answer</small>':''}</span><b>${n[i]}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="next">${G.i+1<G.qs.length?'Show scores':media(q)?see(q):'Show the podium'}</button></div></main>`}
+ if(G.ph==='board'){const m=Math.max(1,ps[0]?.s||1);return `<main>${head}<h2>Top critters</h2><div class="lead">${ps.slice(0,5).map(p=>`<div><i style="width:${p.s/m*100}%"></i>${critter(p.av)}<span>${E(p.n)}</span>${p.g?`<small>+${p.g}</small>`:''}<b>${p.s}</b></div>`).join('')}</div><div class="row sp">${end}<button class="go" data-a="ask">${media(q)?see(q):'Next question'}</button></div></main>`}
+ if(G.ph==='clip'){const m=media(q);return `<main class="hostq">${head}<h2>${E(q.o[q.c])}</h2><div class="clip ${m.tall?'tall':''}">${m.y?`<iframe src="https://www.youtube-nocookie.com/embed/${m.y}?autoplay=1&rel=0&playsinline=1${m.at}" title="Video: ${E(q.o[q.c])}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<img src="${E(m.u)}" alt="${E(q.o[q.c])}">`}</div><div class="row sp"><div class="row">${end}<a href="${E(m.u)}" target="_blank" rel="noopener">Not showing? Open it in a new tab</a></div><button class="go" data-a="after">${G.i+1<G.qs.length?'Next question':'Show the podium'}</button></div></main>`}
  const st=[[1,110],[0,170],[2,70]];
  return `${confetti()}<main class="mid"><h1>${ps[0]?E(ps[0].n)+' wins!':'That’s the quiz!'}</h1><div class="pod">${st.map(([i,h])=>{const p=ps[i];return p?`<div class="pop">${critter(p.av)}<p>${E(p.n)}<br>${p.s}</p><div class="step" style="height:${h}px">${i+1}</div></div>`:'<div></div>'}).join('')}</div>${ps.length>3?`<div class="lead">${ps.slice(3).map((p,i)=>`<div>${critter(p.av)}<span>${i+4}. ${E(p.n)}</span><b>${p.s}</b></div>`).join('')}</div>`:''}<div class="row"><button class="go" data-a="again">Play again with the same players</button><button data-a="stop">Finish</button></div></main>`}
 
@@ -312,6 +355,7 @@ function playView(){
   return `<main class="phone"><div class="bar"><i id="tb"></i></div><h3>${E(d.x)}</h3><div class="ans">${(Array.isArray(d.o)?d.o:[]).slice(0,4).map((o,i)=>`<button class="opt k${i}" data-a="pick" data-i="${i}">${MARK[i]}<span>${E(o)}</span></button>`).join('')}</div>${foot}</main>`}
  const place=`<p style="font-size:20px">${+score} points, place ${rank} of ${+d.r}</p>`;
  if(d.ph==='reveal'){const ok=P.a!==null&&P.q===d.q&&P.a===d.c,late=P.a===null||P.q!==d.q;return box(ok?'good':'bad',`${face}<h1>${ok?'Correct!':late?'Out of time':'Not this time'}</h1>${ok?`<p class="big" style="font-size:40px">+${+gain}</p>`:`<p style="font-size:20px">It was ${E(d.o?.[d.c])}.</p>`}${place}`)}
+ if(d.ph==='clip')return box('',`${face}<h2>Look at the big screen</h2>${place}`);
  if(d.ph==='board')return box('',`${face}<h2>${rank===1?'You’re in the lead':'You’re in place '+rank}</h2>${place}<p>Next question coming up.</p>`);
  return box('',`${face}<h1>${rank===1?'You won!':rank<4?'You made the podium!':'Good game!'}</h1>${place}${out}`)}
 
@@ -320,7 +364,7 @@ let av0=mem('cq-me')?.av??Math.floor(Math.random()*12);
 function homeView(){const h=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):'',m=mem('cq-me');
  return `<main class="mid"><div><h1>Critter quiz</h1><p style="font-size:20px">New Year’s Eve edition</p></div>${msg?`<p class="err" role="alert">${E(msg)}</p>`:''}<form class="card join" id="jf"><label>Game code<input id="jc" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123456" value="${h}" required></label><label>Your nickname<input id="jn" maxlength="16" autocomplete="off" value="${E(m?.n||'')}" required></label>
  <button type="button" data-a="av" aria-label="Change critter" class="row" style="justify-content:center"><span id="avp" style="width:48px;display:block">${critter(av0)}</span>Change critter</button><button class="go">Join</button></form><button data-a="library">Host a quiz</button></main>${hill()}`}
-function libView(){if(!lib)return '<main class="mid"><h2>Loading your quizzes…</h2></main>';const L=lib.length?[quiz2026(),...lib]:[quiz2026(),starter()];
+function libView(){if(!lib)return '<main class="mid"><h2>Loading your quizzes…</h2></main>';const L=[quiz2026(),quiz2026b(),...(lib.length?lib:[starter()])];
  return `<main><div class="row sp"><h1>Your quizzes</h1><div class="row"><button data-a="new">New quiz</button><button class="quiet" data-a="home">Back</button></div></div>${saveNote?`<p class="note">${E(saveNote)}</p>`:''}<div class="lib">${L.map(z=>{const n=z.qs.filter(ready).length;return `<div class="card"><h3>${E(z.title)}</h3><p>${plural(n,'question')} ready${z.qs.length>n?`, ${z.qs.length-n} unfinished`:''}</p><div class="row"><button class="go" data-a="host" data-id="${E(z.id)}" ${n?'':'disabled'}>Host</button><button data-a="edit" data-id="${E(z.id)}">Edit</button>${BUILTIN[z.id]?'':`<button class="quiet" data-a="del" data-id="${E(z.id)}">Delete</button>`}</div></div>`}).join('')}</div></main>${hill()}`}
 function edView(){return `<main><div class="row sp"><button data-a="library">Done</button><p id="saved" class="note" role="status"></p><button class="go" data-a="host" data-id="${E(ed.id)}">Host this quiz</button></div>
  <label>Quiz title<input id="et" maxlength="80" value="${E(ed.title)}"></label>
@@ -328,9 +372,10 @@ function edView(){return `<main><div class="row sp"><button data-a="library">Don
  <div class="opts"><label>Round name (optional)<input id="q${i}r" data-f="r" maxlength="40" value="${E(q.r||'')}"></label>${q.r&&q.r!==ed.qs[i-1]?.r?`<label>Round description (optional)<input id="q${i}rd" data-f="rd" maxlength="100" value="${E(q.rd||'')}"></label>`:''}</div>
  <textarea id="q${i}" data-f="q" rows="2" maxlength="160" aria-label="Question ${i+1}" placeholder="Type the question">${E(q.q)}</textarea>
  <div class="opts">${q.o.map((o,j)=>`<div class="pick"><span class="sw k${j}">${MARK[j]}</span><input id="q${i}o${j}" data-f="o" data-j="${j}" maxlength="70" aria-label="Answer ${j+1}" placeholder="${j<2?'Answer '+(j+1):'Optional answer'}" value="${E(o)}"><input type="radio" id="q${i}c${j}" name="c${i}" data-f="c" data-j="${j}" aria-label="Answer ${j+1} is correct" ${q.c===j?'checked':''}></div>`).join('')}</div>
+ <div class="opts"><label>Fact shown with the answer (optional)<input id="q${i}f" data-f="f" maxlength="160" value="${E(q.f||'')}"></label><label>YouTube or picture link, shown after the scores (optional)<input id="q${i}m" data-f="m" type="url" maxlength="400" placeholder="https://" value="${E(q.m||'')}"></label></div>
  <div class="row sp"><p class="note">Select the circle beside the correct answer.</p><label class="row">Time<select id="q${i}t" data-f="t" style="width:auto">${TIMES.map(t=>`<option value="${t}" ${t===q.t?'selected':''}>${t} seconds</option>`).join('')}</select></label></div></section>`).join('')}
  <button class="go" data-a="add">Add a question</button>
- <details class="card"><summary><b>Paste questions in bulk</b></summary><p class="note">Put the question first, then two to four answers on their own lines, with * before the correct one. Leave a blank line between questions. To start a round, put # and the round name on the line above its first question, for example “# Music | The songs of the year”.</p><textarea id="bulk" rows="8" placeholder="What colour is a flamingo?&#10;- Blue&#10;* Pink&#10;- Green"></textarea><div class="row"><button data-a="bulk">Add these questions</button><button data-a="copy">Copy this quiz as text</button></div></details></main>`}
+ <details class="card"><summary><b>Paste questions in bulk</b></summary><p class="note">Put the question first, then two to four answers on their own lines, with * before the correct one. Leave a blank line between questions. To start a round, put # and the round name on the line above its first question, for example “# Music | The songs of the year”. After the answers you can add a line starting with > for a fact, and one starting with @ for a YouTube or picture link.</p><textarea id="bulk" rows="8" placeholder="What colour is a flamingo?&#10;- Blue&#10;* Pink&#10;- Green"></textarea><div class="row"><button data-a="bulk">Add these questions</button><button data-a="copy">Copy this quiz as text</button></div></details></main>`}
 
 function render(){document.body.style.background='';app.innerHTML={home:homeView,library:libView,edit:edView,host:hostView,play:playView}[view]();
  const m=app.querySelector('.good,.bad');if(m)document.body.style.background=getComputedStyle(m).backgroundColor;
@@ -351,8 +396,8 @@ const ACT={
  bulk:()=>{const n=fromText($('#bulk').value);if(!n.length)return toast('No questions found. Check that each has a * before its correct answer.');ed.qs=ed.qs.filter(q=>q.q||q.o.some(Boolean)).concat(n);save(ed);render();toast('Added '+plural(n.length,'question'))},
  copy:()=>navigator.clipboard.writeText(toText(ed)).then(()=>toast('Copied'),()=>{$('#bulk').value=toText(ed);$('#bulk').select();toast('Select the text below and copy it')}),
  kick:b=>{G.out[b.dataset.id]=1;delete G.p[b.dataset.id];push();render()},
- bots,start:()=>{G.i=0;go()},ask:()=>{G.i++;go()},begin:()=>G.ph==='round'&&ask(),reveal:()=>G.ph==='ask'&&reveal(),
- next:()=>{if(G.i+1<G.qs.length)phase('board');else{phase('end');beep(523,659,784,1046)}},
+ bots,start:()=>{G.i=0;go()},ask:()=>G.ph==='board'&&(media(cur())?phase('clip'):advance()),after:()=>G.ph==='clip'&&advance(),begin:()=>G.ph==='round'&&ask(),reveal:()=>G.ph==='ask'&&reveal(),
+ next:()=>G.ph==='reveal'&&(G.i+1<G.qs.length?phase('board'):media(cur())?phase('clip'):advance()),
  again:()=>{for(const p of Object.values(G.p))Object.assign(p,{s:0,g:0,k:0,a:null});G.i=0;phase('lobby')},
  stop:stopHost,end:b=>{if(Date.now()-armed<4000)return stopHost();armed=Date.now();b.textContent='Tap again to end'},
  mute:()=>{mute=!mute;mem('cq-mute',mute);render()},
@@ -360,7 +405,7 @@ const ACT={
  leave:()=>leave()};
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const c=b.closest('[data-q]');ACT[b.dataset.a](b,c?+c.dataset.q:0)});
 app.addEventListener('submit',e=>{e.preventDefault();const c=$('#jc').value.replace(/\D/g,''),n=$('#jn').value.trim();if(c.length!==6){msg='The code is six digits.';const v=[$('#jc').value,$('#jn').value];render();$('#jc').value=v[0];$('#jn').value=v[1];return}if(n)join(c,n,av0)});
-app.addEventListener('input',e=>{const t=e.target;if(view!=='edit')return;if(t.id==='et')ed.title=t.value;else{const f=t.dataset.f,c=t.closest('[data-q]');if(!f||!c)return;const q=ed.qs[+c.dataset.q];if(f==='q')q.q=t.value;if(f==='r')q.r=t.value;if(f==='rd')q.rd=t.value;if(f==='o')q.o[+t.dataset.j]=t.value;if(f==='c')q.c=+t.dataset.j;if(f==='t')q.t=+t.value}$('#saved').textContent=col?'Saving…':'Saved in this browser';save(ed)});
+app.addEventListener('input',e=>{const t=e.target;if(view!=='edit')return;if(t.id==='et')ed.title=t.value;else{const f=t.dataset.f,c=t.closest('[data-q]');if(!f||!c)return;const q=ed.qs[+c.dataset.q];if(f==='q')q.q=t.value;if(f==='r')q.r=t.value;if(f==='rd')q.rd=t.value;if(f==='f')q.f=t.value;if(f==='m')q.m=t.value.trim();if(f==='o')q.o[+t.dataset.j]=t.value;if(f==='c')q.c=+t.dataset.j;if(f==='t')q.t=+t.value}$('#saved').textContent=col?'Saving…':'Saved in this browser';save(ed)});
 document.addEventListener('pointerdown',()=>view==='host'&&wakeAudio());
 
 // A reload mid-game puts the host or player back where they were.
